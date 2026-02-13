@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Nabella Travel — Premium Tours</title>
+        <meta name="description"
+            content="Nabella Travel — premium turlar, visa, mehmonxona, aviachipta va individual sayohat rejasi." />
+
+        <!-- Tailwind -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Playfair+Display:wght@500;700&display=swap"
+            rel="stylesheet">
+
+        <!-- Icons -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+        <!-- AOS -->
+        <link rel="stylesheet"
+            href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+        <!-- GSAP -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+        <!-- Three.js -->
+        <script
+            src="https://unpkg.com/three@0.159.0/build/three.min.js"></script>
+
+        <link rel="stylesheet" href="./css/styles.css" />
+
+        <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: "#305CDE",
+            ink: "#0B1220",
+            snow: "#FFFFFF",
+            mist: "#F3F6FF"
+          },
+          fontFamily: {
+            sans: ["Manrope", "system-ui", "sans-serif"],
+            serif: ["Playfair Display", "serif"]
+          },
+          boxShadow: {
+            glow: "0 0 0 1px rgba(48,92,222,.25), 0 20px 60px rgba(48,92,222,.20)",
+            soft: "0 10px 30px rgba(11,18,32,.12)"
+          }
+        }
+      }
+    }
+  </script>
+    </head>
+
+    <body class="bg-white text-ink font-sans overflow-x-hidden">
+
+        <!-- Loader -->
+        <div id="loader"
+            class="fixed inset-0 z-[9999] grid place-items-center bg-ink">
+            <div class="text-center">
+                <div
+                    class="mx-auto mb-5 h-12 w-12 rounded-full border-2 border-white/20 border-t-white animate-spin"></div>
+                <div
+                    class="font-serif text-2xl text-white tracking-widest">NABELLA</div>
+                <div class="text-white/70 text-sm mt-2"
+                    data-i18n="loader_tag">Premium Travel Experience</div>
+            </div>
+        </div>
+
+        <!-- Navbar -->
+        <header id="nav" class="fixed top-0 left-0 right-0 z-50">
+            <nav class="nav-glass">
+                <div
+                    class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center justify-between">
+                    <a href="#home" class="flex items-center gap-2">
+                        <div
+                            class="h-10 w-10 rounded-2xl bg-royal grid place-items-center shadow-glow">
+                            <i
+                                class="fa-solid fa-plane-departure text-white"></i>
+                        </div>
+                        <div>
+                            <div
+                                class="font-serif text-lg leading-5 text-white">Nabella</div>
+                            <div
+                                class="text-[11px] tracking-widest uppercase text-white/70">Travel</div>
+                        </div>
+                    </a>
+
+                    <div class="hidden lg:flex items-center gap-8">
+                        <a class="nav-link" href="#tours"
+                            data-i18n="nav_tours">Tours</a>
+                        <a class="nav-link" href="#services"
+                            data-i18n="nav_services">Services</a>
+                        <a class="nav-link" href="#why" data-i18n="nav_why">Why
+                            us</a>
+                        <a class="nav-link" href="#reviews"
+                            data-i18n="nav_reviews">Reviews</a>
+                        <a class="nav-link" href="#contact"
+                            data-i18n="nav_contact">Contact</a>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <!-- Lang switch -->
+                        <div class="relative">
+                            <button id="langBtn" class="btn-ghost">
+                                <span id="langLabel">UZ</span>
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </button>
+                            <div id="langMenu" class="menu hidden">
+                                <button class="menu-item"
+                                    data-lang="uz">O‘zbek</button>
+                                <button class="menu-item"
+                                    data-lang="ru">Русский</button>
+                                <button class="menu-item"
+                                    data-lang="en">English</button>
+                            </div>
+                        </div>
+
+                        <button id="openLead"
+                            class="btn-primary hidden sm:inline-flex"
+                            data-i18n="btn_book">Book / Lead</button>
+
+                        <button id="mobileBtn" class="btn-ghost lg:hidden">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu -->
+                <div id="mobileMenu"
+                    class="hidden lg:hidden border-t border-white/10">
+                    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-4 grid gap-3">
+                        <a class="nav-link" href="#tours"
+                            data-i18n="nav_tours">Tours</a>
+                        <a class="nav-link" href="#services"
+                            data-i18n="nav_services">Services</a>
+                        <a class="nav-link" href="#why" data-i18n="nav_why">Why
+                            us</a>
+                        <a class="nav-link" href="#reviews"
+                            data-i18n="nav_reviews">Reviews</a>
+                        <a class="nav-link" href="#contact"
+                            data-i18n="nav_contact">Contact</a>
+                        <button class="btn-primary w-full justify-center"
+                            id="openLeadMobile" data-i18n="btn_book">Book /
+                            Lead</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <main id="home" class="pt-24">
+            <section class="relative">
+                <!-- 3D canvas -->
+                <div class="absolute inset-0 -z-10">
+                    <canvas id="hero3d" class="w-full h-full block"></canvas>
+                    <div class="absolute inset-0 hero-gradient"></div>
+                    <div class="absolute inset-0 noise"></div>
+                </div>
+
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-16">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+
+                        <div class="lg:col-span-7" data-aos="fade-up"
+                            data-aos-duration="900">
+                            <div
+                                class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-white/90 border border-white/15">
+                                <span
+                                    class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
+                                <span class="text-xs tracking-widest uppercase"
+                                    data-i18n="hero_badge">Royal Blue Premium
+                                    Tours</span>
+                            </div>
+
+                            <h1
+                                class="mt-6 font-serif text-white text-4xl sm:text-6xl leading-[1.05]">
+                                <span data-i18n="hero_title_1">Travel</span>
+                                <span class="text-white/80"
+                                    data-i18n="hero_title_2">that feels</span>
+                                <span
+                                    class="text-white underline decoration-white/30 underline-offset-8"
+                                    data-i18n="hero_title_3">exclusive</span>
+                            </h1>
+
+                            <p
+                                class="mt-5 text-white/80 text-base sm:text-lg max-w-xl"
+                                data-i18n="hero_sub">
+                                Visa, aviachipta, premium hotel va individual
+                                marshrut — barchasi Nabella bilan.
+                            </p>
+
+                            <!-- Quick actions -->
+                            <div
+                                class="mt-7 grid sm:grid-cols-2 gap-3 max-w-xl">
+                                <div class="glass-card">
+                                    <div
+                                        class="flex items-center justify-between">
+                                        <div class="text-white font-semibold"
+                                            data-i18n="hero_fast">Fast
+                                            selection</div>
+                                        <i
+                                            class="fa-solid fa-bolt text-white/80"></i>
+                                    </div>
+                                    <div class="mt-2 text-white/70 text-sm"
+                                        data-i18n="hero_fast_sub">30 soniyada
+                                        mos tur toping</div>
+                                </div>
+
+                                <div class="glass-card">
+                                    <div
+                                        class="flex items-center justify-between">
+                                        <div class="text-white font-semibold"
+                                            data-i18n="hero_support">24/7
+                                            support</div>
+                                        <i
+                                            class="fa-solid fa-headset text-white/80"></i>
+                                    </div>
+                                    <div class="mt-2 text-white/70 text-sm"
+                                        data-i18n="hero_support_sub">Managerlar
+                                        doim aloqada</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                                <button class="btn-primary" id="ctaPrimary">
+                                    <span data-i18n="hero_cta_1">Get a custom
+                                        plan</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <a class="btn-outline" href="#tours">
+                                    <span data-i18n="hero_cta_2">View
+                                        packages</span>
+                                </a>
+                            </div>
+
+                            <!-- Trust row -->
+                            <div
+                                class="mt-8 flex flex-wrap gap-3 items-center text-white/70 text-sm">
+                                <div class="trust-pill"><i
+                                        class="fa-solid fa-shield-halved"></i>
+                                    <span data-i18n="trust_1">Secure
+                                        booking</span></div>
+                                <div class="trust-pill"><i
+                                        class="fa-solid fa-star"></i> <span
+                                        data-i18n="trust_2">Premium
+                                        hotels</span></div>
+                                <div class="trust-pill"><i
+                                        class="fa-solid fa-location-dot"></i>
+                                    <span data-i18n="trust_3">Top
+                                        destinations</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Hero right -->
+                        <div class="lg:col-span-5" data-aos="fade-left"
+                            data-aos-duration="900">
+                            <div class="hero-panel shadow-soft">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="text-ink font-bold"
+                                            data-i18n="hero_widget_title">Instant
+                                            Request</div>
+                                        <div class="text-ink/60 text-sm"
+                                            data-i18n="hero_widget_sub">Telegramga
+                                            tushadi + bazaga saqlanadi</div>
+                                    </div>
+                                    <div
+                                        class="h-10 w-10 rounded-2xl bg-royal/10 grid place-items-center">
+                                        <i
+                                            class="fa-brands fa-telegram text-royal text-xl"></i>
+                                    </div>
+                                </div>
+
+                                <form id="quickForm" class="mt-5 grid gap-3">
+                                    <div class="grid sm:grid-cols-2 gap-3">
+                                        <input class="input" name="name"
+                                            placeholder="Ism" data-ph="ph_name"
+                                            required />
+                                        <input class="input" name="phone"
+                                            placeholder="+998..."
+                                            data-ph="ph_phone" required />
+                                    </div>
+
+                                    <div class="grid sm:grid-cols-2 gap-3">
+                                        <select class="input"
+                                            name="destination">
+                                            <option
+                                                value="Turkey">Turkey</option>
+                                            <option value="Dubai">Dubai</option>
+                                            <option
+                                                value="Thailand">Thailand</option>
+                                            <option
+                                                value="Maldives">Maldives</option>
+                                            <option
+                                                value="Europe">Europe</option>
+                                            <option
+                                                value="Custom">Custom</option>
+                                        </select>
+
+                                        <select class="input" name="budget">
+                                            <option value="mid"
+                                                data-i18n="budget_mid">Mid</option>
+                                            <option value="premium"
+                                                data-i18n="budget_premium">Premium</option>
+                                            <option value="luxury"
+                                                data-i18n="budget_luxury">Luxury</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="grid sm:grid-cols-2 gap-3">
+                                        <input class="input" type="number"
+                                            name="adults" min="1" value="1" />
+                                        <input class="input" type="number"
+                                            name="children" min="0" value="0" />
+                                    </div>
+
+                                    <textarea class="input min-h-[90px]"
+                                        name="comment" placeholder="Izoh..."
+                                        data-ph="ph_comment"></textarea>
+
+                                    <button
+                                        class="btn-primary w-full justify-center"
+                                        type="submit" id="quickSubmit">
+                                        <span data-i18n="send_req">Send
+                                            request</span>
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+
+                                    <div class="text-xs text-ink/60"
+                                        data-i18n="privacy_note">
+                                        Yuborish orqali siz bog‘lanishga rozilik
+                                        bildirasiz.
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Mini stats -->
+                            <div class="mt-4 grid grid-cols-3 gap-3">
+                                <div class="mini-stat"><div
+                                        class="num">10k+</div><div class="lbl"
+                                        data-i18n="stat_clients">Clients</div></div>
+                                <div class="mini-stat"><div
+                                        class="num">4.9</div><div class="lbl"
+                                        data-i18n="stat_rating">Rating</div></div>
+                                <div class="mini-stat"><div
+                                        class="num">24/7</div><div class="lbl"
+                                        data-i18n="stat_support">Support</div></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOURS -->
+            <section id="tours" class="bg-mist py-16">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                    <div class="flex items-end justify-between gap-4">
+                        <div data-aos="fade-up">
+                            <div class="section-kicker"
+                                data-i18n="tours_kicker">Top picks</div>
+                            <h2 class="section-title"
+                                data-i18n="tours_title">Signature Tours</h2>
+                            <p class="section-sub" data-i18n="tours_sub">Premium
+                                paketlar — real sotiladigan formatda.</p>
+                        </div>
+
+                        <div class="hidden md:flex items-center gap-2"
+                            data-aos="fade-left">
+                            <button class="chip active" data-filter="all"
+                                data-i18n="filter_all">All</button>
+                            <button class="chip" data-filter="family"
+                                data-i18n="filter_family">Family</button>
+                            <button class="chip" data-filter="lux"
+                                data-i18n="filter_lux">Luxury</button>
+                            <button class="chip" data-filter="city"
+                                data-i18n="filter_city">City</button>
+                        </div>
+                    </div>
+
+                    <div id="toursGrid"
+                        class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- SERVICES -->
+            <section id="services" class="py-16 bg-white">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-5" data-aos="fade-up">
+                            <div class="section-kicker"
+                                data-i18n="serv_kicker">Everything in one
+                                place</div>
+                            <h2 class="section-title"
+                                data-i18n="serv_title">Full Travel Stack</h2>
+                            <p class="section-sub" data-i18n="serv_sub">Avia,
+                                hotel, transfer, visa, sug‘urta, VIP
+                                xizmatlar.</p>
+
+                            <div class="mt-6 grid gap-3">
+                                <div class="service-row"><i
+                                        class="fa-solid fa-passport"></i><span
+                                        data-i18n="serv_1">Visa
+                                        support</span></div>
+                                <div class="service-row"><i
+                                        class="fa-solid fa-hotel"></i><span
+                                        data-i18n="serv_2">Premium
+                                        hotels</span></div>
+                                <div class="service-row"><i
+                                        class="fa-solid fa-plane"></i><span
+                                        data-i18n="serv_3">Flights &
+                                        tickets</span></div>
+                                <div class="service-row"><i
+                                        class="fa-solid fa-car"></i><span
+                                        data-i18n="serv_4">Transfer &
+                                        VIP</span></div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4"
+                            data-aos="fade-left">
+                            <div class="feature-card">
+                                <div class="icon"><i
+                                        class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                <h3 data-i18n="feat_1_t">Custom itinerary</h3>
+                                <p data-i18n="feat_1_d">Sizning byudjet va
+                                    vaqtga mos — aniq reja.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="icon"><i
+                                        class="fa-solid fa-shield-heart"></i></div>
+                                <h3 data-i18n="feat_2_t">No stress</h3>
+                                <p data-i18n="feat_2_d">Hamma hujjat, bron,
+                                    transport — bizda.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="icon"><i
+                                        class="fa-solid fa-crown"></i></div>
+                                <h3 data-i18n="feat_3_t">Premium level</h3>
+                                <p data-i18n="feat_3_d">Luxury paketlar, VIP
+                                    servis, concierge.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="icon"><i
+                                        class="fa-solid fa-bolt"></i></div>
+                                <h3 data-i18n="feat_4_t">Fast response</h3>
+                                <p data-i18n="feat_4_d">Lead tushishi bilan
+                                    operator javob beradi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY -->
+            <section id="why" class="py-16 bg-mist">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                    <div class="text-center" data-aos="fade-up">
+                        <div class="section-kicker" data-i18n="why_kicker">Why
+                            Nabella</div>
+                        <h2 class="section-title" data-i18n="why_title">Designed
+                            for conversions</h2>
+                        <p class="section-sub max-w-2xl mx-auto"
+                            data-i18n="why_sub">Sotiladigan landing: aniq CTA,
+                            trust, tez forma, premium vizual.</p>
+                    </div>
+
+                    <div class="mt-10 grid md:grid-cols-3 gap-5">
+                        <div class="why-card" data-aos="fade-up"
+                            data-aos-delay="0">
+                            <div class="badge">01</div>
+                            <h3 data-i18n="why_1_t">Royal UI</h3>
+                            <p data-i18n="why_1_d">#305CDE + oq rangda premium
+                                brend hissi.</p>
+                        </div>
+                        <div class="why-card" data-aos="fade-up"
+                            data-aos-delay="80">
+                            <div class="badge">02</div>
+                            <h3 data-i18n="why_2_t">3D motion</h3>
+                            <p data-i18n="why_2_d">Hero’da Three.js fon + GSAP
+                                micro-interactions.</p>
+                        </div>
+                        <div class="why-card" data-aos="fade-up"
+                            data-aos-delay="160">
+                            <div class="badge">03</div>
+                            <h3 data-i18n="why_3_t">Worker backend</h3>
+                            <p data-i18n="why_3_d">Telegram + DB + admin auth —
+                                xavfsiz.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REVIEWS -->
+            <section id="reviews" class="py-16 bg-white">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                    <div class="flex items-end justify-between gap-4"
+                        data-aos="fade-up">
+                        <div>
+                            <div class="section-kicker"
+                                data-i18n="rev_kicker">Social proof</div>
+                            <h2 class="section-title" data-i18n="rev_title">What
+                                clients say</h2>
+                        </div>
+                        <div class="text-sm text-ink/60"
+                            data-i18n="rev_note">Real testimonials section</div>
+                    </div>
+
+                    <div class="mt-10 grid md:grid-cols-3 gap-5"
+                        id="reviewsGrid"></div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact" class="py-16 bg-ink text-white">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                    <div class="grid lg:grid-cols-12 gap-8">
+                        <div class="lg:col-span-5" data-aos="fade-up">
+                            <div class="section-kicker text-white/70"
+                                data-i18n="con_kicker">Contact</div>
+                            <h2 class="font-serif text-4xl"
+                                data-i18n="con_title">Let’s plan your trip</h2>
+                            <p class="mt-3 text-white/70"
+                                data-i18n="con_sub">Telefon qoldiring — manager
+                                5–15 daqiqada aloqaga chiqadi.</p>
+
+                            <div class="mt-6 grid gap-3 text-white/80">
+                                <div class="flex gap-3 items-center"><i
+                                        class="fa-solid fa-location-dot text-white/70"></i>
+                                    <span>Tashkent, Uzbekistan</span></div>
+                                <div class="flex gap-3 items-center"><i
+                                        class="fa-solid fa-phone text-white/70"></i>
+                                    <span>+998 90 123 45 67</span></div>
+                                <div class="flex gap-3 items-center"><i
+                                        class="fa-brands fa-telegram text-white/70"></i>
+                                    <span>@NabellaTravel</span></div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7" data-aos="fade-left">
+                            <div class="contact-card">
+                                <div class="text-white font-semibold"
+                                    data-i18n="con_form_title">Request
+                                    form</div>
+                                <form id="contactForm" class="mt-4 grid gap-3">
+                                    <div class="grid sm:grid-cols-2 gap-3">
+                                        <input class="input input-dark"
+                                            name="name" data-ph="ph_name"
+                                            placeholder="Ism" required />
+                                        <input class="input input-dark"
+                                            name="phone" data-ph="ph_phone"
+                                            placeholder="+998..." required />
+                                    </div>
+                                    <div class="grid sm:grid-cols-3 gap-3">
+                                        <input class="input input-dark"
+                                            name="destination" data-ph="ph_dest"
+                                            placeholder="Masalan: Bali" />
+                                        <input class="input input-dark"
+                                            type="number" name="adults" min="1"
+                                            value="1" />
+                                        <input class="input input-dark"
+                                            type="number" name="children"
+                                            min="0" value="0" />
+                                    </div>
+                                    <textarea
+                                        class="input input-dark min-h-[110px]"
+                                        name="comment" data-ph="ph_comment"
+                                        placeholder="Izoh..."></textarea>
+                                    <button
+                                        class="btn-primary w-full justify-center"
+                                        type="submit" id="contactSubmit">
+                                        <span data-i18n="send_req">Send
+                                            request</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer
+                        class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-white/60 text-sm">© 2026 Nabella
+                            Travel</div>
+                        <div class="flex gap-3">
+                            <a class="social" href="#"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a class="social" href="#"><i
+                                    class="fa-brands fa-facebook"></i></a>
+                            <a class="social" href="#"><i
+                                    class="fa-brands fa-telegram"></i></a>
+                        </div>
+                        <a
+                            class="text-white/50 hover:text-white text-xs uppercase tracking-widest"
+                            href="./admin.html">Admin</a>
+                    </footer>
+                </div>
+            </section>
+        </main>
+
+        <!-- Lead Modal -->
+        <div id="leadModal" class="modal hidden">
+            <div class="modal-card" data-aos="zoom-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-ink"
+                            data-i18n="modal_title">Quick booking</div>
+                        <div class="text-ink/60 text-sm" data-i18n="modal_sub">1
+                            daqiqada yuboring</div>
+                    </div>
+                    <button class="btn-ghost text-ink" id="closeLead"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <form id="leadForm" class="mt-4 grid gap-3">
+                    <input class="input" name="name" data-ph="ph_name"
+                        placeholder="Ism" required />
+                    <input class="input" name="phone" data-ph="ph_phone"
+                        placeholder="+998..." required />
+                    <input class="input" name="destination" data-ph="ph_dest"
+                        placeholder="Yo‘nalish" />
+                    <div class="grid grid-cols-2 gap-3">
+                        <input class="input" type="number" name="adults" min="1"
+                            value="1" />
+                        <input class="input" type="number" name="children"
+                            min="0" value="0" />
+                    </div>
+                    <textarea class="input min-h-[90px]" name="comment"
+                        data-ph="ph_comment" placeholder="Izoh..."></textarea>
+
+                    <button class="btn-primary w-full justify-center"
+                        type="submit" id="leadSubmit">
+                        <span data-i18n="send_req">Send request</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+        <script src="./js/data.js"></script>
+        <script src="./js/i18n.js"></script>
+        <script src="./js/ui.js"></script>
+        <script src="./js/main.js"></script>
+    </body>
+</html>

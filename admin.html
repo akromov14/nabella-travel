@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Nabella — Admin</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;900&display=swap"
+            rel="stylesheet">
+        <style>
+    body{ font-family: Manrope, system-ui, sans-serif; }
+  </style>
+    </head>
+
+    <body class="bg-slate-50 text-slate-900">
+        <header class="bg-[#0B1220] text-white">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+                <div class="font-black tracking-widest">NABELLA ADMIN</div>
+                <div class="flex gap-2">
+                    <a href="./index.html"
+                        class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15">Site</a>
+                    <button id="logoutBtn"
+                        class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 hidden">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+            <!-- Login -->
+            <section id="loginCard"
+                class="max-w-md bg-white rounded-2xl shadow p-6 border">
+                <h1 class="text-2xl font-black">Login</h1>
+                <p class="text-slate-500 mt-1">Secure admin access (Worker
+                    session)</p>
+
+                <form id="loginForm" class="mt-5 grid gap-3">
+                    <input
+                        class="w-full p-3 rounded-xl border focus:outline-none focus:ring-4 focus:ring-blue-100"
+                        name="email" placeholder="Email" required>
+                    <input
+                        class="w-full p-3 rounded-xl border focus:outline-none focus:ring-4 focus:ring-blue-100"
+                        name="password" placeholder="Password" type="password"
+                        required>
+                    <button
+                        class="w-full p-3 rounded-xl bg-[#305CDE] text-white font-black hover:brightness-110"
+                        type="submit" id="loginBtn">
+                        Login
+                    </button>
+                </form>
+                <div class="text-xs text-slate-500 mt-3">Tip: password env’da
+                    saqlanadi, frontendda emas.</div>
+            </section>
+
+            <!-- Dashboard -->
+            <section id="dash" class="hidden">
+                <div
+                    class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-2xl font-black">Leads</h2>
+                        <p class="text-slate-500">Newest first. Search +
+                            status.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="search"
+                            class="p-3 rounded-xl border w-full sm:w-72"
+                            placeholder="Search name/phone/destination">
+                        <button id="refreshBtn"
+                            class="px-4 py-3 rounded-xl bg-white border hover:bg-slate-50 font-bold">Refresh</button>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-5 bg-white rounded-2xl border shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-100 text-slate-600">
+                                <tr>
+                                    <th class="text-left p-3">Date</th>
+                                    <th class="text-left p-3">Name</th>
+                                    <th class="text-left p-3">Phone</th>
+                                    <th class="text-left p-3">Destination</th>
+                                    <th class="text-left p-3">Pax</th>
+                                    <th class="text-left p-3">Note</th>
+                                    <th class="text-left p-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="./js/admin.js"></script>
+    </body>
+</html>

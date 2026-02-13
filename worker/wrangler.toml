@@ -1,0 +1,17 @@
+name = "nabella-travel-worker"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nabella_db"
+database_id = "3962705c-27c7-426a-b9bb-af3732d1f95a"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "8aa402a7b12c414abcafaf30d48d12d5"
+
+[vars]
+ADMIN_EMAIL = "nabella.uz@mail.ru"
+# ADMIN_PASSWORD va SESSION_SECRET'ni wrangler secret qilib qo‘ying
+# TG_BOT_TOKEN / TG_CHAT_ID ham secret bo‘lsin
